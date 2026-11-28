@@ -1,0 +1,32 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  study-tests:
+    name: Study 005 and Study 006
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install NumPy and SciPy
+        run: python3 -m pip install -r requirements.txt
+
+      - name: Test Study-005 GPU FinOps optimizer
+        run: python3 -m unittest discover -s tests -p 'test_study005.py' -v
+
+      - name: Test Study-006 subsystem MILP solver
+        run: python3 -m unittest discover -s tests -p 'test_study006.py' -v
