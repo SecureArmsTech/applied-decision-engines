@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  study-tests:
+  unittest:
     name: Study 005 and Study 006
     runs-on: ubuntu-latest
     steps:
@@ -20,13 +20,19 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: "3.11"
 
       - name: Install NumPy and SciPy
-        run: python3 -m pip install -r requirements.txt
+        run: python3 -m pip install numpy scipy
 
-      - name: Test Study-005 GPU FinOps optimizer
-        run: python3 -m unittest discover -s tests -p 'test_study005.py' -v
+      - name: Discover tests in GPU FinOps module directory
+        run: python3 -m unittest discover -s gpu-finops-optimizer
 
-      - name: Test Study-006 subsystem MILP solver
-        run: python3 -m unittest discover -s tests -p 'test_study006.py' -v
+      - name: Discover tests in subsystem MILP module directory
+        run: python3 -m unittest discover -s subsystem-knapsack-milp
+
+      - name: Run Study-005 test suite
+        run: python3 -m unittest discover -s tests -p 'test_study005.py'
+
+      - name: Run Study-006 test suite
+        run: python3 -m unittest discover -s tests -p 'test_study006.py'
